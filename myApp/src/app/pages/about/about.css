@@ -1,0 +1,20 @@
+.about-section { padding: 0 24px 100px; max-width: 1200px; margin: 0 auto; }
+.about-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+}
+.about-card {
+  background: var(--surface); border: 1px solid var(--border-color);
+  border-radius: 20px; padding: 32px; transition: var(--transition);
+}
+.about-card:hover {
+  border-color: var(--border-hover); transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+.about-card .card-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(0,125,204,0.15); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.about-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.about-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }

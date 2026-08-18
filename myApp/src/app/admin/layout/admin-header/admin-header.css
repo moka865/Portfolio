@@ -1,0 +1,22 @@
+.top-bar {
+  height: 75px; padding: 0 36px; background: rgba(15,23,42,0.85); backdrop-filter: blur(25px);
+  border-bottom: 1px solid var(--border-color); display: flex; align-items: center;
+  justify-content: space-between; position: sticky; top: 0; z-index: 90;
+}
+.bar-left { display: flex; align-items: center; gap: 18px; }
+.sidebar-toggle {
+  display: none; background: transparent; border: 1px solid var(--border-color);
+  color: var(--text-main); width: 40px; height: 40px; border-radius: 8px; cursor: pointer; font-size: 18px;
+}
+.view-title { font-size: 22px; font-weight: 700; line-height: 1.2; color: var(--text-main); }
+.view-subtitle { font-size: 12px; color: var(--text-muted); }
+
+.user-info { display: flex; flex-direction: column; }
+.user-info .name { font-size: 13px; font-weight: 600; color: var(--text-main); }
+.user-info .role { font-size: 11px; color: var(--text-muted); }
+@media (max-width: 1024px) {
+  .sidebar-toggle { display: flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 768px) {
+  .top-bar { padding: 0 20px; }
+}

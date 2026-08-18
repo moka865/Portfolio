@@ -1,0 +1,105 @@
+<div class="content-box">
+  <div class="box-header flex-header">
+    <div>
+      <h3>Skills &amp; Technologies</h3>
+      <p>Manage technical proficiencies, visual icons, and progress bars</p>
+    </div>
+    <button class="btn btn-primary" (click)="openAddModal()"><i class="fas fa-plus"></i> Add New Skill</button>
+  </div>
+
+  <div class="items-grid">
+    @for (s of skills; track s._id) {
+      <div class="item-card">
+        <div>
+          <div class="item-head">
+            <div class="item-icon"><i [class]="s.icon || 'fa-solid fa-code'"></i></div>
+            <div class="item-title">
+              <h4>{{ s.name }}</h4>
+              <p>{{ s.subtitle || s.category }}</p>
+            </div>
+          </div>
+          <div class="skill-meta">
+            <span>Proficiency Level</span>
+            <strong>{{ s.level }}%</strong>
+          </div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" [style.width]="s.level + '%'"></div>
+          </div>
+        </div>
+        <div class="item-foot">
+          <button class="btn btn-secondary btn-sm" (click)="openEditModal(s)"><i class="fas fa-pen"></i> Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="confirmDelete(s._id!)"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    }
+    @if (skills.length === 0) {
+      <div class="empty-state">No skills added yet.</div>
+    }
+  </div>
+</div>
+
+<!-- Modal -->
+@if (skillModalVisible) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>{{ editingSkillId ? 'Edit Skill' : 'Add New Skill' }}</h3>
+        <button class="close-btn" (click)="closeModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sName">Skill Name <span class="req">*</span></label>
+            <input type="text" id="sName" name="sName" [(ngModel)]="skillForm.name" #sName="ngModel" required placeholder="e.g. React.js">
+            @if (sName.invalid && sName.touched) {
+              <span class="field-error">This field is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="sSubtitle">Subtitle / Highlight <span class="req">*</span></label>
+            <input type="text" id="sSubtitle" name="sSubtitle" [(ngModel)]="skillForm.subtitle" #sSubtitle="ngModel" required placeholder="e.g. Frontend Framework">
+            @if (sSubtitle.invalid && sSubtitle.touched) {
+              <span class="field-error">This field is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="sCategory">Category</label>
+            <select id="sCategory" [(ngModel)]="skillForm.category">
+              <option value="frontend">Frontend</option>
+              <option value="backend">Backend</option>
+              <option value="database">Database</option>
+              <option value="tools">Tools &amp; AI</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="sLevel">Proficiency (%) <span class="req">*</span></label>
+            <input type="number" id="sLevel" name="sLevel" min="0" max="100" [(ngModel)]="skillForm.level" #sLevel="ngModel" required>
+            @if (sLevel.invalid && sLevel.touched) {
+              <span class="field-error">This field is required.</span>
+            }
+          </div>
+
+          <div class="form-field full-width">
+            <label>Choose Skill Icon</label>
+            <app-icon-picker [selectedIcon]="skillForm.icon || 'fa-solid fa-code'" (iconSelected)="onIconSelected($event)"></app-icon-picker>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="saveSkill()"><i class="fas fa-check"></i> Save Skill</button>
+      </div>
+    </div>
+  </div>
+}
+
+<app-confirm-dialog
+  [visible]="deleteConfirmVisible"
+  title="Delete Skill"
+  message="Are you sure you want to delete this skill? This action cannot be undone."
+  (confirmed)="executeDelete()"
+  (cancelled)="deleteConfirmVisible = false">
+</app-confirm-dialog>

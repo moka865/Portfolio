@@ -1,0 +1,46 @@
+<main class="page-container">
+  <section class="projects-section" id="projects">
+    <div class="section-header">
+      <span class="sub-heading">Portfolio</span>
+      <h2 class="main-heading">Featured Work</h2>
+      <p class="section-intro">Explore a curation of recent web apps and technical solutions.</p>
+    </div>
+
+    <div class="filter-wrapper">
+      @for (f of filters; track f.value) {
+        <button class="filter-btn" [class.active]="activeFilter === f.value" (click)="setFilter(f.value)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <div class="projects-grid">
+      @for (p of filteredProjects; track p._id) {
+        <div class="project-card" [attr.data-category]="p.category">
+          <div class="card-top">
+            <div class="project-icon"><i [class]="p.icon || 'fa-solid fa-folder-open'"></i></div>
+            <span class="category-pill">{{ p.categoryName || capitalize(p.category) }}</span>
+          </div>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="project-tags">
+            @for (tech of p.technologies; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+          <div class="card-actions">
+            <a [href]="p.liveUrl || '#'" class="project-link" (click)="handleLink($event, p.liveUrl, 'Live Demo')">
+              <i class="fas fa-arrow-up-right-from-square"></i> Live Demo
+            </a>
+            <a [href]="p.githubUrl || '#'" class="project-link outline" (click)="handleLink($event, p.githubUrl, 'GitHub')">
+              <i class="fab fa-github"></i> Code
+            </a>
+          </div>
+        </div>
+      }
+      @if (filteredProjects.length === 0) {
+        <div class="empty-state">No featured projects found.</div>
+      }
+    </div>
+  </section>
+</main>

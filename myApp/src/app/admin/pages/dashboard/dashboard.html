@@ -1,0 +1,34 @@
+<div class="overview-grid">
+  <div class="overview-card">
+    <div class="card-icon icon-blue"><i class="fas fa-folder-open"></i></div>
+    <div class="card-data"><span class="value">{{ projectCount }}</span><span class="label">Featured Projects</span></div>
+  </div>
+  <div class="overview-card">
+    <div class="card-icon icon-pink"><i class="fas fa-code"></i></div>
+    <div class="card-data"><span class="value">{{ skillCount }}</span><span class="label">Technologies</span></div>
+  </div>
+  <div class="overview-card">
+    <div class="card-icon icon-yellow"><i class="fas fa-terminal"></i></div>
+    <div class="card-data"><span class="value">{{ titlesCount }}</span><span class="label">Professional Titles</span></div>
+  </div>
+  <div class="overview-card">
+    <div class="card-icon icon-green"><i class="fas fa-envelope-open-text"></i></div>
+    <div class="card-data"><span class="value">{{ messageCount }}</span><span class="label">Received Messages</span></div>
+  </div>
+</div>
+
+<div class="content-box">
+  <div class="box-header">
+    <h3>Quick Content Shortcuts</h3>
+    <p>Direct management studio for your portfolio content</p>
+  </div>
+  <div class="actions-grid">
+    @for (s of shortcuts; track s.path) {
+      <div class="action-card" (click)="navigate(s.path)">
+        <div class="action-icon"><i [class]="s.icon"></i></div>
+        <h4>{{ s.title }}</h4>
+        <p>{{ s.desc }}</p>
+      </div>
+    }
+  </div>
+</div>

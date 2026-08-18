@@ -1,0 +1,11 @@
+<div class="admin-layout">
+  <app-admin-sidebar [sidebarOpen]="sidebarOpen" (closeSidebar)="closeSidebar()"></app-admin-sidebar>
+
+  <main class="main-body">
+    <app-admin-header (toggleSidebar)="toggleSidebar()"></app-admin-header>
+
+    <div class="view-container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,29 @@
+<div class="sidebar-overlay" [class.active]="sidebarOpen" (click)="onClose()"></div>
+
+<aside class="sidebar" [class.open]="sidebarOpen">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="fas fa-sliders"></i></div>
+    <div class="brand-info">
+      <h2>{{ firstName }}<span>.admin</span></h2>
+      <span class="status-indicator"><span class="pulse-dot"></span> System Live</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-menu">
+    @for (item of menuItems; track item.label) {
+      @if (item.isHeader) {
+        <div class="menu-label">{{ item.label }}</div>
+      } @else {
+        <a class="nav-item" [routerLink]="['/admin', item.path]" routerLinkActive="active" (click)="onClose()">
+          <i [class]="item.icon"></i><span>{{ item.label }}</span>
+        </a>
+      }
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <a routerLink="/home" class="live-preview-btn">
+      <i class="fas fa-arrow-up-right-from-square"></i> Open Main Portfolio
+    </a>
+  </div>
+</aside>

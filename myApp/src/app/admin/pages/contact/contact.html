@@ -1,0 +1,118 @@
+<div class="content-box">
+  <div class="box-header">
+    <h3>Contact Parameters &amp; Public Details</h3>
+    <p>Configure public email, phone number, location, and intro headings</p>
+  </div>
+  
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="contactSubHeading">Sub Heading <span class="req">*</span></label>
+      <input type="text" id="contactSubHeading" name="contactSubHeading" [(ngModel)]="profile.contactSubHeading" #contactSubHeading="ngModel" required placeholder="e.g. Reach Out">
+      @if (contactSubHeading.invalid && contactSubHeading.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="contactMainHeading">Main Heading <span class="req">*</span></label>
+      <input type="text" id="contactMainHeading" name="contactMainHeading" [(ngModel)]="profile.contactMainHeading" #contactMainHeading="ngModel" required placeholder="e.g. Get In Touch">
+      @if (contactMainHeading.invalid && contactMainHeading.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field full-width">
+      <label for="contactSectionIntro">Section Intro Paragraph <span class="req">*</span></label>
+      <textarea id="contactSectionIntro" name="contactSectionIntro" [(ngModel)]="profile.contactSectionIntro" #contactSectionIntro="ngModel" required rows="2" placeholder="Have a project in mind..."></textarea>
+      @if (contactSectionIntro.invalid && contactSectionIntro.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="contactInfoTitle">Info Box Title <span class="req">*</span></label>
+      <input type="text" id="contactInfoTitle" name="contactInfoTitle" [(ngModel)]="profile.contactInfoTitle" #contactInfoTitle="ngModel" required placeholder="e.g. Let's Talk">
+      @if (contactInfoTitle.invalid && contactInfoTitle.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="contactInfoDesc">Info Box Description <span class="req">*</span></label>
+      <input type="text" id="contactInfoDesc" name="contactInfoDesc" [(ngModel)]="profile.contactInfoDesc" #contactInfoDesc="ngModel" required placeholder="e.g. I'm open to opportunities...">
+      @if (contactInfoDesc.invalid && contactInfoDesc.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="contactEmail">Public Email <span class="req">*</span></label>
+      <input type="email" id="contactEmail" name="contactEmail" [(ngModel)]="profile.contactEmail" #contactEmail="ngModel" required placeholder="e.g. ahmed.ashraf@email.com">
+      @if (contactEmail.invalid && contactEmail.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="contactPhone">Phone Number <span class="req">*</span></label>
+      <input type="text" id="contactPhone" name="contactPhone" [(ngModel)]="profile.contactPhone" #contactPhone="ngModel" required placeholder="e.g. +20 123 456 7890">
+      @if (contactPhone.invalid && contactPhone.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field full-width">
+      <label for="contactLocation">Location <span class="req">*</span></label>
+      <input type="text" id="contactLocation" name="contactLocation" [(ngModel)]="profile.contactLocation" #contactLocation="ngModel" required placeholder="e.g. Cairo, Egypt">
+      @if (contactLocation.invalid && contactLocation.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+  </div>
+
+  <div class="box-actions">
+    <button class="btn btn-primary" (click)="saveContactSettings()"><i class="fas fa-save"></i> Save Contact Parameters</button>
+  </div>
+</div>
+
+<!-- SUBMITTED MESSAGES INBOX -->
+<div class="content-box">
+  <div class="box-header flex-header">
+    <div>
+      <h3>Submitted Messages Inbox</h3>
+      <p>Messages submitted by users via your portfolio contact form</p>
+    </div>
+    <button class="btn btn-secondary btn-sm" (click)="loadMessages()"><i class="fas fa-rotate"></i> Refresh Inbox</button>
+  </div>
+
+  <div class="items-list">
+    @for (msg of messages; track msg._id) {
+      <div class="message-card" [class.unread]="!msg.read">
+        <div class="message-header">
+          <h4>{{ msg.name }}</h4>
+          <span class="date">{{ formatDate(msg.createdAt) }}</span>
+        </div>
+        <div class="message-email"><i class="fas fa-envelope"></i> {{ msg.email }}</div>
+        <div class="message-body">{{ msg.message }}</div>
+        <div class="message-actions">
+          <button class="btn btn-secondary btn-sm" (click)="toggleRead(msg)">
+            <i class="fas" [class.fa-envelope-open]="!msg.read" [class.fa-envelope]="msg.read"></i>
+            Mark as {{ msg.read ? 'Unread' : 'Read' }}
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="confirmDeleteMessage(msg._id!)"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    }
+    @if (messages.length === 0) {
+      <div class="empty-state">No messages received yet.</div>
+    }
+  </div>
+</div>
+
+<app-confirm-dialog
+  [visible]="deleteConfirmVisible"
+  title="Delete Message"
+  message="Are you sure you want to delete this message? This action cannot be undone."
+  (confirmed)="executeDeleteMessage()"
+  (cancelled)="deleteConfirmVisible = false">
+</app-confirm-dialog>

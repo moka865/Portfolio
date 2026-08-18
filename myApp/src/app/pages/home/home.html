@@ -1,0 +1,76 @@
+@if (profile) {
+<section class="section-hero reveal" id="home">
+  <div class="hero-glow-bg"></div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        <span>{{ profile.statusBadge || 'Available for New Projects' }}</span>
+      </div>
+      <h1 class="hero-title">
+        Hi, I'm <span class="gradient-text">{{ profile.name }}</span>
+      </h1>
+      <h2 class="hero-subtitle">
+        <span>{{ typingText }}</span><span class="blinking-cursor">|</span>
+      </h2>
+      <p class="hero-desc">{{ profile.shortSummary }}</p>
+      <div class="hero-buttons">
+        <a routerLink="/contact" class="btn-primary">
+          <i class="fas fa-paper-plane"></i> Get In Touch
+        </a>
+        <a routerLink="/projects" class="btn-secondary">
+          <i class="fas fa-folder-open"></i> Explore Work
+        </a>
+      </div>
+      <div class="hero-social">
+        <span class="social-label">Connect with me:</span>
+        <div class="social-icons">
+          @for (s of socials; track s._id) {
+            <a [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label || s.platform">
+              <i [class]="s.icon || 'fas fa-link'"></i>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="image-wrapper">
+        <img [src]="getImageUrl(profile.profileImage || profile.image)" [alt]="profile.name + ' - Full-Stack Developer'">
+        <div class="image-ring"></div>
+      </div>
+      <div class="floating-badge badge-top">
+        <i class="fas fa-code"></i>
+        <div>
+          <strong>Full-Stack</strong>
+          <span>Node &amp; React</span>
+        </div>
+      </div>
+      <div class="floating-badge badge-bottom">
+        <i class="fas fa-brain"></i>
+        <div>
+          <strong>AI &amp; Data</strong>
+          <span>Python &amp; ML</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats-strip reveal">
+  <div class="stats-container">
+    @for (stat of stats; track stat.label; let last = $last) {
+      <div class="stat-box">
+        <div class="stat-number">{{ stat.number }}</div>
+        <div class="stat-label">{{ stat.label }}</div>
+      </div>
+      @if (!last) {
+        <div class="stat-divider"></div>
+      }
+    }
+  </div>
+</section>
+
+<button class="back-to-top" [class.visible]="showBackToTop" (click)="scrollToTop()" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+}

@@ -1,0 +1,10 @@
+:host { display: block; }
+.admin-layout { display: flex; min-height: 100vh; }
+.main-body { flex: 1; margin-left: 280px; min-height: 100vh; display: flex; flex-direction: column; }
+.view-container { padding: 36px; flex: 1; }
+@media (max-width: 1024px) {
+  .main-body { margin-left: 0; }
+}
+@media (max-width: 768px) {
+  .view-container { padding: 20px; }
+}

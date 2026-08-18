@@ -1,0 +1,113 @@
+<div class="content-box">
+  <div class="box-header">
+    <h3>Section Headings &amp; Intro</h3>
+    <p>Configure section titles displayed on your about page</p>
+  </div>
+  
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="aboutSubHeading">Sub Heading <span class="req">*</span></label>
+      <input type="text" id="aboutSubHeading" name="aboutSubHeading" [(ngModel)]="profile.aboutSubHeading" #aboutSubHeading="ngModel" required placeholder="e.g. About Me">
+      @if (aboutSubHeading.invalid && aboutSubHeading.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="aboutMainHeading">Main Heading <span class="req">*</span></label>
+      <input type="text" id="aboutMainHeading" name="aboutMainHeading" [(ngModel)]="profile.aboutMainHeading" #aboutMainHeading="ngModel" required placeholder="e.g. Driven by Curiosity & Precision">
+      @if (aboutMainHeading.invalid && aboutMainHeading.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field full-width">
+      <label for="aboutSectionIntro">Section Intro Paragraph <span class="req">*</span></label>
+      <textarea id="aboutSectionIntro" name="aboutSectionIntro" [(ngModel)]="profile.aboutSectionIntro" #aboutSectionIntro="ngModel" required rows="3" placeholder="Combining technical engineering with analytical thinking..."></textarea>
+      @if (aboutSectionIntro.invalid && aboutSectionIntro.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+  </div>
+
+  <div class="box-actions">
+    <button class="btn btn-primary" (click)="saveHeaders()"><i class="fas fa-save"></i> Save About Headings</button>
+  </div>
+</div>
+
+<div class="content-box">
+  <div class="box-header flex-header">
+    <div>
+      <h3>About Feature Cards</h3>
+      <p>Manage highlight cards displayed on your about page</p>
+    </div>
+    <button class="btn btn-primary btn-sm" (click)="openAddCardModal()"><i class="fas fa-plus"></i> Add About Card</button>
+  </div>
+
+  <div class="items-grid">
+    @for (card of profile.aboutCards; track $index) {
+      <div class="item-card">
+        <div class="item-head">
+          <div class="item-icon"><i [class]="card.icon || 'fa-solid fa-laptop-code'"></i></div>
+          <div class="item-title">
+            <h4>{{ card.title }}</h4>
+            <p>{{ card.description }}</p>
+          </div>
+        </div>
+        <div class="item-foot">
+          <button class="btn btn-secondary btn-sm" (click)="openEditCardModal($index)"><i class="fas fa-pen"></i> Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="confirmDeleteCard($index)"><i class="fas fa-trash"></i> Delete</button>
+        </div>
+      </div>
+    }
+    @if (!profile.aboutCards || profile.aboutCards.length === 0) {
+      <div class="empty-state">No about cards found.</div>
+    }
+  </div>
+</div>
+
+<!-- Modal -->
+@if (cardModalVisible) {
+  <div class="modal-backdrop" (click)="closeCardModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>{{ editingCardIndex >= 0 ? 'Edit About Card' : 'Add About Card' }}</h3>
+        <button class="close-btn" (click)="closeCardModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field full-width">
+            <label for="cardTitle">Card Title <span class="req">*</span></label>
+            <input type="text" id="cardTitle" name="cardTitle" [(ngModel)]="cardForm.title" #cardTitle="ngModel" required placeholder="e.g. Full-Stack Web Dev">
+            @if (cardTitle.invalid && cardTitle.touched) {
+              <span class="field-error">This field is required.</span>
+            }
+          </div>
+          <div class="form-field full-width">
+            <label for="cardDesc">Description <span class="req">*</span></label>
+            <textarea id="cardDesc" name="cardDesc" [(ngModel)]="cardForm.description" #cardDesc="ngModel" required rows="3" placeholder="Describe the focus area..."></textarea>
+            @if (cardDesc.invalid && cardDesc.touched) {
+              <span class="field-error">This field is required.</span>
+            }
+          </div>
+          <div class="form-field full-width">
+            <label>Choose Card Icon</label>
+            <app-icon-picker [selectedIcon]="cardForm.icon" (iconSelected)="onIconSelected($event)"></app-icon-picker>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" (click)="closeCardModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="saveCard()"><i class="fas fa-check"></i> Save About Card</button>
+      </div>
+    </div>
+  </div>
+}
+
+<app-confirm-dialog
+  [visible]="deleteConfirmVisible"
+  title="Delete About Card"
+  message="Are you sure you want to delete this feature card? This action cannot be undone."
+  (confirmed)="executeDeleteCard()"
+  (cancelled)="deleteConfirmVisible = false">
+</app-confirm-dialog>

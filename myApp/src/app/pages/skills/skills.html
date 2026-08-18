@@ -1,0 +1,31 @@
+<main class="page-container">
+  <section class="skills-section" id="skills">
+    <div class="section-header">
+      <span class="sub-heading">Expertise</span>
+      <h2 class="main-heading">Skills &amp; Technologies</h2>
+      <p class="section-intro">Core tools and frameworks I use to build scalable products.</p>
+    </div>
+    <div class="skills-grid">
+      @for (s of skills; track s._id) {
+        <div class="skill-card">
+          <div class="skill-head">
+            <div class="skill-icon" [ngClass]="getCategoryClass(s.category)">
+              <i [class]="s.icon || 'fa-solid fa-code'"></i>
+            </div>
+            <div>
+              <h3>{{ s.name }}</h3>
+              <span>{{ s.subtitle || s.category }}</span>
+            </div>
+            <span class="percent">{{ s.level }}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="skill-fill" [attr.data-width]="s.level + '%'" style="width: 0%"></div>
+          </div>
+        </div>
+      }
+      @if (skills.length === 0) {
+        <div class="empty-state">No skills found.</div>
+      }
+    </div>
+  </section>
+</main>

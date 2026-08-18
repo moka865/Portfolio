@@ -1,0 +1,20 @@
+@if (profile) {
+<main class="page-container">
+  <section class="about-section" id="about">
+    <div class="section-header">
+      <span class="sub-heading">{{ profile.aboutSubHeading || 'About Me' }}</span>
+      <h2 class="main-heading">{{ profile.aboutMainHeading || 'Driven by Curiosity & Precision' }}</h2>
+      <p class="section-intro">{{ profile.aboutSectionIntro }}</p>
+    </div>
+    <div class="about-grid">
+      @for (card of profile.aboutCards; track card._id || card.id) {
+        <div class="about-card">
+          <div class="card-icon"><i [class]="card.icon || 'fa-solid fa-laptop-code'"></i></div>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.description }}</p>
+        </div>
+      }
+    </div>
+  </section>
+</main>
+}

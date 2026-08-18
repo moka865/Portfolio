@@ -1,0 +1,106 @@
+<div class="content-box">
+  <div class="box-header">
+    <h3>Personal Details &amp; Hero Settings</h3>
+    <p>Manage your display name, status indicator badge, and profile picture</p>
+  </div>
+
+  <div class="profile-avatar-row">
+    <div class="avatar-box">
+      <img [src]="getAvatarUrl()" alt="Profile Avatar" (error)="$any($event.target).style.display='none'">
+    </div>
+    <div class="avatar-controls">
+      <h4>Profile Picture</h4>
+      <p>High resolution square image recommended. Displayed in Hero section.</p>
+      <div class="btn-group">
+        <button class="btn btn-secondary btn-sm" (click)="fileInput.click()"><i class="fas fa-upload"></i> Change Photo</button>
+        <button class="btn btn-danger btn-sm" (click)="removeAvatar()"><i class="fas fa-trash"></i> Remove</button>
+      </div>
+      <input #fileInput type="file" accept="image/*" style="display:none" (change)="onAvatarSelected($event)">
+    </div>
+  </div>
+
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="profileName">Full Name <span class="req">*</span></label>
+      <input type="text" id="profileName" name="profileName" [(ngModel)]="profile.name" #profileName="ngModel" required placeholder="e.g. Ahmed Ashraf">
+      @if (profileName.invalid && profileName.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="profileStatusBadge">Status Badge Text <span class="req">*</span></label>
+      <input type="text" id="profileStatusBadge" name="profileStatusBadge" [(ngModel)]="profile.statusBadge" #profileStatusBadge="ngModel" required placeholder="e.g. Available for New Projects">
+      @if (profileStatusBadge.invalid && profileStatusBadge.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+
+    <div class="form-field full-width">
+      <label for="profileSummary">Short Summary (Hero Section) <span class="req">*</span></label>
+      <textarea id="profileSummary" name="profileSummary" [(ngModel)]="profile.shortSummary" #profileSummary="ngModel" required rows="3" placeholder="I build modern web applications..."></textarea>
+      <div class="char-counter">{{ profile.shortSummary.length || 0 }} / 250 characters</div>
+      @if (profileSummary.invalid && profileSummary.touched) {
+        <span class="field-error">This field is required.</span>
+      }
+    </div>
+  </div>
+
+  <div class="box-actions">
+    <button class="btn btn-primary" (click)="saveProfile()"><i class="fas fa-save"></i> Save Profile Details</button>
+  </div>
+</div>
+
+<div class="content-box">
+  <div class="box-header flex-header">
+    <div>
+      <h3>Professional Titles (Hero Animation)</h3>
+      <p>Manage the rotating titles displayed in the typing animation on your home page</p>
+    </div>
+    <button class="btn btn-primary btn-sm" (click)="openAddTitleModal()"><i class="fas fa-plus"></i> Add Professional Title</button>
+  </div>
+
+  <div class="titles-manager-box">
+    <div class="titles-list">
+      @for (title of profile.professionalTitles; track $index) {
+        <div class="title-item-row">
+          <span class="title-text">{{ title }}</span>
+          <div class="row-action-btns">
+            <button class="btn-icon-action" [disabled]="$first" (click)="moveTitleUp($index)" title="Move Up"><i class="fas fa-arrow-up"></i></button>
+            <button class="btn-icon-action" [disabled]="$last" (click)="moveTitleDown($index)" title="Move Down"><i class="fas fa-arrow-down"></i></button>
+            <button class="btn-icon-action" (click)="openEditTitleModal($index)" title="Edit"><i class="fas fa-pen"></i></button>
+            <button class="btn-icon-action btn-danger-icon" (click)="deleteTitle($index)" title="Delete"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      }
+      @if (!profile.professionalTitles || profile.professionalTitles.length === 0) {
+        <div class="empty-state">No professional titles added yet.</div>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit Title Modal -->
+@if (titleModalVisible) {
+  <div class="modal-backdrop" (click)="closeTitleModal()">
+    <div class="modal-card modal-sm" (click)="$event.stopPropagation()">
+      <div class="modal-head">
+        <h3>{{ editingTitleIndex >= 0 ? 'Edit Title' : 'Add Professional Title' }}</h3>
+        <button class="close-btn" (click)="closeTitleModal()"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="titleTextInput">Professional Title <span class="req">*</span></label>
+          <input type="text" id="titleTextInput" name="titleTextInput" [(ngModel)]="titleInputText" #titleTextInput="ngModel" required placeholder="e.g. Full-Stack Web Developer">
+          @if (titleTextInput.invalid && titleTextInput.touched) {
+            <span class="field-error">This field is required.</span>
+          }
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary" (click)="closeTitleModal()">Cancel</button>
+        <button class="btn btn-primary" (click)="saveTitle()"><i class="fas fa-check"></i> Save Title</button>
+      </div>
+    </div>
+  </div>
+}
